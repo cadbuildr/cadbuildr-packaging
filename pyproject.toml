@@ -1,0 +1,40 @@
+[project]
+name = "cadbuildr-packaging"
+version = "0.1.0"
+description = "Folding cartons and corrugated boxes for CADbuildr: FEFCO 0201/0203/0310/0409/0421/0427/0711 and ECMA tuck-end, crash-lock, tray and sleeve styles as layered dielines (cut / crease / perforation / glue) plus folded 3D models with a fold slider, inserts, fold-collision and McKee BCT checks, nesting and board costing"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "cadbuildr-foundation>=0.3.0,<0.4.0",
+    "cadbuildr-flatpack>=0.1.0,<0.3.0",
+    "numpy>=2.2.6,<3.0.0",
+]
+
+# Library discovery (cadbuildr.foundation.library): id = import root.
+[project.entry-points."cadbuildr.libraries"]
+packaging = "cadbuildr.packaging"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = [
+    "tests",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
