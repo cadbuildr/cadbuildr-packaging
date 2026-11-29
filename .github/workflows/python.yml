@@ -30,7 +30,7 @@ jobs:
         run: |
           uv venv --python ${{ matrix.python-version }}
           uv pip install --no-deps "cadbuildr-foundation @ git+https://github.com/cadbuildr/foundation@master"
-          uv pip install --no-deps "cadbuildr-flatpack @ git+https://github.com/cadbuildr/cadbuildr-flatpack@master"
+          uv pip install --no-deps "cadbuildr-flatpack @ git+https://github.com/cadbuildr/cadbuildr-flatpack@main"
           uv pip install -e . "pytest>=8"
       - name: Test
         run: uv run --no-sync pytest -q
